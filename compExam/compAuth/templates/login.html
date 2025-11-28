@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login & Signup</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      width: 360px;
+      background: #fff;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+      transition: 0.3s;
+    }
+
+    .container:hover {
+      transform: translateY(-5px);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    .input-group {
+      margin-bottom: 15px;
+    }
+
+    .input-group label {
+      font-size: 14px;
+      color: #555;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 12px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 14px;
+      transition: border 0.3s;
+    }
+
+    .input-group input:focus {
+      border-color: #2575fc;
+      outline: none;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      background: #2575fc;
+      color: #fff;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: background 0.3s;
+    }
+
+    .btn:hover {
+      background: #1b5edc;
+    }
+
+    .switch {
+      text-align: center;
+      margin-top: 15px;
+      font-size: 14px;
+    }
+
+    .switch a {
+      color: #2575fc;
+      text-decoration: none;
+      font-weight: bold;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container" id="loginBox">
+    <h2>Login</h2>
+    <div class="input-group">
+      <label>Email</label>
+      <input type="email" placeholder="Enter your email" />
+    </div>
+    <div class="input-group">
+      <label>Password</label>
+      <input type="password" placeholder="Enter your password" />
+    </div>
+    <button class="btn">Login</button>
+    <p class="switch">Don't have an account? <a onclick="showSignup()">Sign Up</a></p>
+  </div>
+
+  <div class="container" id="signupBox" style="display:none;">
+    <h2>Sign Up</h2>
+    <div class="input-group">
+      <label>Full Name</label>
+      <input type="text" placeholder="Enter your name" />
+    </div>
+    <div class="input-group">
+      <label>Email</label>
+      <input type="email" placeholder="Enter your email" />
+    </div>
+    <div class="input-group">
+      <label>Password</label>
+      <input type="password" placeholder="Create password" />
+    </div>
+    <button class="btn">Sign Up</button>
+    <p class="switch">Already have an account? <a onclick="showLogin()">Login</a></p>
+  </div>
+
+  <script>
+    function showSignup() {
+      document.getElementById("loginBox").style.display = "none";
+      document.getElementById("signupBox").style.display = "block";
+    }
+
+    function showLogin() {
+      document.getElementById("signupBox").style.display = "none";
+      document.getElementById("loginBox").style.display = "block";
+    }
+  </script>
+
+</body>
+</html>
